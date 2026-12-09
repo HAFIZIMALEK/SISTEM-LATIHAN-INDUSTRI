@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Company;
+use Illuminate\Http\Request;
+
+/**
+ * Syarikat: semua pengguna boleh lihat & cadang syarikat baharu,
+ * hanya koordinator boleh kemaskini / padam.
+ */
+class CompanyController extends Controller
+{
+    public function index(Request $request)
+    {
+        $companies = Company::query()
+            ->withCount('placements')
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $q = $request->q;
+                $query->where(function ($w) use ($q) {
+                    $w->where('name', 'like', "%{$q}%")
+                        ->orWhere('industry', 'like', "%{$q}%")
+                        ->orWhere('city', 'like', "%{$q}%");
+                });
+            })
+            ->when($request->filled('state'), fn ($query) => $query->where('state', $request->state))
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString();
+
+        $states = Company::query()->distinct()->orderBy('state')->pluck('state');
+
+        return view('companies.index', compact('companies', 'states'));
+    }
+
+    public function create()
+    {
+        return view('companies.create');
+    }
+
+    public function store(Request $request)
+    {
+        Company::create($this->validated($request));
+
+        return redirect()->route('companies.index')->with('success', 'Syarikat berjaya ditambah.');
+    }
+
+    public function show(Company $company)
+    {
+        $company->loadCount('placements');
+
+        return view('companies.show', compact('company'));
+    }
+
+    public function edit(Company $company)
+    {
+        $this->authorizeAdmin();
+
+        return view('companies.edit', compact('company'));
+    }
+
+    public function update(Request $request, Company $company)
+    {
+        $this->authorizeAdmin();
+        $company->update($this->validated($request));
+
+        return redirect()->route('companies.show', $company)->with('success', 'Maklumat syarikat dikemaskini.');
+    }
+
+    public function destroy(Company $company)
+    {
+        $this->authorizeAdmin();
+
+        if ($company->placements()->exists()) {
+            return back()->with('error', 'Syarikat tidak boleh dipadam kerana ada permohonan penempatan.');
+        }
+
+        $company->delete();
+
+        return redirect()->route('companies.index')->with('success', 'Syarikat dipadam.');
+    }
+
+    private function authorizeAdmin(): void
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'industry' => ['nullable', 'string', 'max:100'],
+            'address' => ['required', 'string', 'max:500'],
+            'city' => ['required', 'string', 'max:80'],
+            'state' => ['required', 'string', 'max:80'],
+            'contact_person' => ['required', 'string', 'max:120'],
+            'contact_email' => ['required', 'email', 'max:255'],
+            'contact_phone' => ['required', 'string', 'max:20'],
+        ]);
+    }
+}
