@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'LI Coordinator',
             'email' => 'admin@li.test',
             'role' => 'admin',
-            'password' => 'password',
+            'password' => '123456789',
         ]);
 
         // Program dan semester LI contoh (diurus admin)
