@@ -15,35 +15,54 @@
 @php
     $user = auth()->user();
     $initial = strtoupper(mb_substr($user->name, 0, 1));
-    $nav = [
-        ['Dashboard', 'dashboard', 'bi-grid-1x2-fill', request()->routeIs('dashboard')],
-        ['Penempatan LI', 'placements.index', 'bi-briefcase-fill', request()->routeIs('placements.*') || request()->routeIs('logbooks.*')],
-        ['Syarikat', 'companies.index', 'bi-building-fill', request()->routeIs('companies.*')],
+    $pendingCount = $user->isStaff() ? \App\Models\Placement::visibleTo($user)->where('status', 'pending')->count() : 0;
+    // [label, route, icon, active, pill]
+    $groups = [
+        'Utama' => [
+            ['Dashboard', 'dashboard', 'bi-grid-1x2-fill', request()->routeIs('dashboard'), 0],
+            ['Penempatan LI', 'placements.index', 'bi-briefcase-fill', request()->routeIs('placements.*') || request()->routeIs('logbooks.*'), $pendingCount],
+            ['Syarikat', 'companies.index', 'bi-building-fill', request()->routeIs('companies.*'), 0],
+        ],
     ];
     if ($user->isStudent()) {
-        $nav[] = ['Resume', 'resume.edit', 'bi-file-earmark-person-fill', request()->routeIs('resume.*')];
+        $groups['Profil'] = [['Resume', 'resume.edit', 'bi-file-earmark-person-fill', request()->routeIs('resume.*'), 0]];
     }
     if ($user->isStaff()) {
-        $nav[] = ['Pelajar', 'students.index', 'bi-people-fill', request()->routeIs('students.*')];
+        $groups['Pengurusan'] = [['Pelajar', 'students.index', 'bi-people-fill', request()->routeIs('students.*'), 0]];
     }
     if ($user->isAdmin()) {
-        $nav[] = ['Koordinator', 'admin.coordinators.index', 'bi-person-badge-fill', request()->routeIs('admin.coordinators.*')];
-        $nav[] = ['Program', 'admin.programmes.index', 'bi-diagram-3-fill', request()->routeIs('admin.programmes.*')];
-        $nav[] = ['Semester LI', 'admin.semesters.index', 'bi-calendar-event-fill', request()->routeIs('admin.semesters.*')];
+        $groups['Admin'] = [
+            ['Koordinator', 'admin.coordinators.index', 'bi-person-badge-fill', request()->routeIs('admin.coordinators.*'), 0],
+            ['Program', 'admin.programmes.index', 'bi-diagram-3-fill', request()->routeIs('admin.programmes.*'), 0],
+            ['Semester LI', 'admin.semesters.index', 'bi-calendar-event-fill', request()->routeIs('admin.semesters.*'), 0],
+        ];
     }
 @endphp
 <div class="app-shell">
     <aside class="sidebar" id="sidebar">
+        <button class="side-collapse" type="button" id="sideCollapse" aria-label="Kecilkan menu"><i class="bi bi-chevron-left"></i></button>
         <a href="{{ route('dashboard') }}" class="brand">
             <span class="brand-logo"><i class="bi bi-mortarboard-fill"></i></span>
             <span>Sistem LI<small>Latihan Industri &middot; IMS566</small></span>
         </a>
-        <div class="nav-label">Menu</div>
-        <nav>
-            @foreach($nav as [$label, $route, $icon, $active])
-                <a href="{{ route($route) }}" class="side-link {{ $active ? 'active' : '' }}"><i class="bi {{ $icon }}"></i> {{ $label }}</a>
-            @endforeach
-        </nav>
+        <label class="side-search">
+            <i class="bi bi-search"></i>
+            <input type="search" id="navSearch" placeholder="Cari menu..." autocomplete="off">
+            <kbd>/</kbd>
+        </label>
+        <div class="nav-scroll">
+            <nav id="navList">
+                @foreach($groups as $title => $links)
+                    <div class="nav-label">{{ $title }}</div>
+                    @foreach($links as [$label, $route, $icon, $active, $pill])
+                        <a href="{{ route($route) }}" class="side-link {{ $active ? 'active' : '' }}" title="{{ $label }}" data-label="{{ strtolower($label) }}">
+                            <i class="bi {{ $icon }}"></i><span class="t">{{ $label }}</span>
+                            @if($pill > 0)<span class="pill">{{ $pill }}</span>@endif
+                        </a>
+                    @endforeach
+                @endforeach
+            </nav>
+        </div>
         <div class="side-user">
             <div class="avatar">{{ $initial }}</div>
             <div>
@@ -83,5 +102,65 @@
 @endguest
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@auth
+<script>
+(function () {
+    var body = document.body;
+    // Sidebar boleh dikecilkan (disimpan dalam pelayar)
+    if (localStorage.getItem('li-nav-collapsed') === '1') body.classList.add('nav-collapsed');
+    var btn = document.getElementById('sideCollapse');
+    if (btn) btn.addEventListener('click', function () {
+        body.classList.toggle('nav-collapsed');
+        localStorage.setItem('li-nav-collapsed', body.classList.contains('nav-collapsed') ? '1' : '0');
+    });
+    // Carian menu + pintasan "/"
+    var search = document.getElementById('navSearch');
+    if (search) {
+        search.addEventListener('input', function () {
+            var q = search.value.trim().toLowerCase();
+            document.querySelectorAll('#navList .side-link').forEach(function (a) {
+                a.classList.toggle('hide', q !== '' && a.dataset.label.indexOf(q) === -1);
+            });
+        });
+        search.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { var first = document.querySelector('#navList .side-link:not(.hide)'); if (first) first.click(); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); search.focus(); }
+        });
+    }
+    // Peralihan halaman: kabur keluar sebelum navigasi
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (reduce || !a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+        var u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search) || u.hash) return;
+        e.preventDefault(); body.classList.add('leaving');
+        setTimeout(function () { location.href = a.href; }, 200);
+    });
+    window.addEventListener('pageshow', function () { body.classList.remove('leaving'); });
+    // Nombor mengira naik
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+        var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+        if (reduce || end === 0) { el.textContent = pre + end.toFixed(dec) + suf; return; }
+        var t0 = null;
+        (function step(t) {
+            t0 = t0 || t; var p = Math.min((t - t0) / 1200, 1), v = end * (1 - Math.pow(1 - p, 3));
+            el.textContent = pre + v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+    });
+    // Bar, cincin dan donut dianimasikan selepas dimuat
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+        document.querySelectorAll('[data-w]').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
+        document.querySelectorAll('[data-offset]').forEach(function (el) { el.style.strokeDashoffset = el.dataset.offset; });
+        document.querySelectorAll('[data-dash]').forEach(function (el) { el.style.strokeDasharray = el.dataset.dash; });
+    }); });
+    // Salam ikut masa pelayar
+    var g = document.getElementById('greet');
+    if (g) { var h = new Date().getHours(); g.textContent = h < 12 ? 'Selamat pagi' : (h < 15 ? 'Selamat tengah hari' : (h < 19 ? 'Selamat petang' : 'Selamat malam')); }
+})();
+</script>
+@endauth
 </body>
 </html>
