@@ -12,6 +12,8 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyMessageController;
 use App\Http\Controllers\CompanySupervisorController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FaqAssistantController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\LetterTextController;
 use App\Http\Controllers\LogbookController;
@@ -48,7 +50,13 @@ Route::prefix('sv')->name('sv.')->middleware('throttle:120,1')->group(function (
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    // Log masuk dengan Google
+    Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('google.callback');
+    // Soalan lazim (FAQ) - menggantikan halaman daftar akaun
+    Route::view('/faq', 'auth.faq')->name('faq');
+    Route::post('/faq/ask', [FaqAssistantController::class, 'ask'])->middleware('throttle:20,1')->name('faq.ask');
+    Route::redirect('/register', '/faq')->name('register');
     Route::post('/register', [AuthController::class, 'register']);
 });
 

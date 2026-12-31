@@ -12,7 +12,7 @@ class DarkModeTest extends TestCase
 
     public function test_theme_toggle_is_available_to_guests_and_every_role(): void
     {
-        foreach (['/login', '/register'] as $url) {
+        foreach (['/login', '/faq'] as $url) {
             $this->get($url)->assertOk()->assertSee('data-theme-toggle', false)->assertSee('li-theme', false);
         }
 

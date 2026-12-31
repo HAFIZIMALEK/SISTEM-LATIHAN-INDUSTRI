@@ -111,6 +111,7 @@ Jika syarikat tiada SV aktif, koordinator boleh mengesahkan terus supaya pelajar
 
 - **Kod QR pada surat LI:** sesiapa yang mengimbasnya boleh mengesahkan surat di `/verify/{token}`.
 - **Mod gelap** dan paparan yang sesuai untuk telefon.
+- **Halaman FAQ dan Pembantu AI** di `/faq`: soalan lazim dengan carian, serta kotak sembang yang menjawab soalan tentang sistem. Tetapkan `GEMINI_API_KEY` dalam `.env` (dapatkan percuma di <https://aistudio.google.com/apikey>) untuk jawapan AI; tanpanya, jawapan dipadankan terus daripada senarai FAQ. Kandungan FAQ ada dalam `app/Support/Faq.php`.
 - **PWA:** sistem boleh dipasang seperti aplikasi pada pelayar yang menyokongnya.
 
 ## 4. Pemasangan
@@ -195,6 +196,24 @@ Fail ini boleh diimport semula. Ia hanya memadam dan mencipta semula data akaun 
 1. Log masuk sebagai `rosnah@demo.test` dan buka **Akses SV**.
 2. Cari "Aina", kemudian tekan **Beri akses**.
 3. Tekan **Salin pautan** dan buka pautan itu dalam tetingkap incognito.
+
+### Log masuk dengan Google
+
+Hanya pengguna yang sudah mempunyai akaun boleh masuk. Akaun dipadankan mengikut emel Google, kemudian dipautkan secara kekal.
+
+1. Buka <https://console.cloud.google.com/apis/credentials> dan cipta projek.
+2. **OAuth consent screen**: pilih *External*, isi nama aplikasi dan emel. Semasa mod *Testing*, tambah emel penguji di bahagian *Test users*.
+3. **Create credentials > OAuth client ID > Web application**. Di *Authorized redirect URIs*, tambah:
+   - `http://127.0.0.1:8000/auth/google/callback`
+   - `http://localhost:8000/auth/google/callback`
+4. Salin Client ID dan Client Secret ke `.env`:
+
+   ```env
+   GOOGLE_CLIENT_ID=xxxx.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=GOCSPX-xxxx
+   ```
+
+5. Jalankan `php artisan migrate` dan `php artisan config:clear`.
 
 ## 6. Emel dengan Mailpit
 

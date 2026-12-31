@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+    // Log masuk dengan Google (OAuth 2.0)
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        // Kosongkan untuk guna alamat semasa + /auth/google/callback
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    // Pembantu AI di halaman FAQ (Google Gemini API)
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-flash-latest'),
+    ],
+
 ];

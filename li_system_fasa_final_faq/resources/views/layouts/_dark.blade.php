@@ -105,9 +105,9 @@ body.nav-collapsed .theme-side{width:100%;height:39px}
 /* Log masuk: di kiri logo; semasa mendaftar panel borang berada di kiri, jadi butang ke penjuru */
 .au .theme-round{position:absolute;top:2.5rem;left:3rem;z-index:5;transition:top .9s cubic-bezier(.76,0,.18,1),left .9s cubic-bezier(.76,0,.18,1)}
 .au .au-brand{margin-left:56px;transition:margin .9s cubic-bezier(.76,0,.18,1)}
-.au.is-register .theme-round{top:1rem;left:1rem}
-.au.is-register .au-brand{margin-left:0}
-@media (min-width:992px) and (max-width:1279.98px){.au .au-register{padding-top:4.2rem}}
-@media (max-width:991.98px){.au .theme-round,.au.is-register .theme-round{top:1.1rem;left:var(--pad)}.au .au-brand,.au.is-register .au-brand{margin-left:54px}}
+.au.is-faq .theme-round{top:1rem;left:1rem}
+.au.is-faq .au-brand{margin-left:0}
+@media (min-width:992px) and (max-width:1279.98px){.au .au-faq{padding-top:4.2rem}}
+@media (max-width:991.98px){.au .theme-round,.au.is-faq .theme-round{top:1.1rem;left:var(--pad)}.au .au-brand,.au.is-faq .au-brand{margin-left:54px}}
 .theme-side:focus-visible,.theme-round:focus-visible{outline:3px solid var(--brand-500);outline-offset:2px}
 </style>

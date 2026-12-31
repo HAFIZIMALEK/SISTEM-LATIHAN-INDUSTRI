@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 28, 2026 at 06:52 PM
+-- Generation Time: Dec 31, 2026 at 03:56 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -68,16 +68,18 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('sistem-li-cache-17ba0791499db908433b80f37c5fbc89b870084b', 'i:7;', 1798483458),
-('sistem-li-cache-17ba0791499db908433b80f37c5fbc89b870084b:timer', 'i:1798483458;', 1798483458),
+('sistem-li-cache-17ba0791499db908433b80f37c5fbc89b870084b', 'i:2;', 1798484493),
+('sistem-li-cache-17ba0791499db908433b80f37c5fbc89b870084b:timer', 'i:1798484493;', 1798484493),
 ('sistem-li-cache-356a192b7913b04c54574d18c28d46e6395428ab', 'i:1;', 1798207478),
 ('sistem-li-cache-356a192b7913b04c54574d18c28d46e6395428ab:timer', 'i:1798207478;', 1798207478),
-('sistem-li-cache-5c785c036466adea360111aa28563bfd556b5fba', 'i:1;', 1798482577),
-('sistem-li-cache-5c785c036466adea360111aa28563bfd556b5fba:timer', 'i:1798482577;', 1798482577),
+('sistem-li-cache-5c785c036466adea360111aa28563bfd556b5fba', 'i:2;', 1798732488),
+('sistem-li-cache-5c785c036466adea360111aa28563bfd556b5fba:timer', 'i:1798732488;', 1798732488),
 ('sistem-li-cache-7b52009b64fd0a2a49e6d8a939753077792b0554', 'i:3;', 1798480991),
 ('sistem-li-cache-7b52009b64fd0a2a49e6d8a939753077792b0554:timer', 'i:1798480991;', 1798480991),
-('sistem-li-cache-b1d5781111d84f7b3fe45a0852e59758cd7a87e5', 'i:7;', 1798482347),
-('sistem-li-cache-b1d5781111d84f7b3fe45a0852e59758cd7a87e5:timer', 'i:1798482347;', 1798482347),
+('sistem-li-cache-b1d5781111d84f7b3fe45a0852e59758cd7a87e5', 'i:5;', 1798732355),
+('sistem-li-cache-b1d5781111d84f7b3fe45a0852e59758cd7a87e5:timer', 'i:1798732355;', 1798732355),
+('sistem-li-cache-c1dfd96eea8cc2b62785275bca38ac261256e278', 'i:2;', 1798731569),
+('sistem-li-cache-c1dfd96eea8cc2b62785275bca38ac261256e278:timer', 'i:1798731569;', 1798731569),
 ('sistem-li-cache-f1abd670358e036c31296e66b3b66c382ac00812', 'i:1;', 1798208743),
 ('sistem-li-cache-f1abd670358e036c31296e66b3b66c382ac00812:timer', 'i:1798208743;', 1798208743),
 ('sistem-li-cache-fa35e192121eabf3dabf9f5ea6abdbcbc107ac3b', 'i:1;', 1798482532),
@@ -186,8 +188,9 @@ CREATE TABLE `company_supervisors` (
 --
 
 INSERT INTO `company_supervisors` (`id`, `company_id`, `name`, `email`, `link_version`, `expires_at`, `last_access_at`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 5, 'Hafiz bin Roslan', 'hafiz@awandigital.test', 1, '2027-03-21 15:59:59', '2026-12-28 10:43:02', '2026-12-28 09:22:47', '2026-12-28 10:43:02', NULL),
-(2, 7, 'Jason Lee', 'jason@datamuda.test', 1, '2027-03-21 15:59:59', '2026-12-28 10:24:47', '2026-12-28 10:02:11', '2026-12-28 10:24:47', NULL);
+(1, 5, 'Hafiz bin Roslan', 'hafiz@awandigital.test', 1, '2027-03-21 15:59:59', '2026-12-28 11:00:33', '2026-12-28 09:22:47', '2026-12-28 11:00:33', NULL),
+(2, 7, 'Jason Lee', 'jason@datamuda.test', 1, '2027-03-21 15:59:59', '2026-12-31 07:51:35', '2026-12-28 10:02:11', '2026-12-31 07:51:35', NULL),
+(4, 6, 'Noraini binti Sabri', 'noraini@arkibwarisan.test', 1, '2027-03-21 15:59:59', '2026-12-31 07:52:10', '2026-12-31 07:52:01', '2026-12-31 07:52:10', NULL);
 
 -- --------------------------------------------------------
 
@@ -485,7 +488,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (32, '2026_12_25_000002_add_logbook_details', 7),
 (33, '2026_12_29_000001_create_company_supervisors_table', 8),
 (34, '2026_12_29_000002_create_interviews_table', 9),
-(35, '2026_12_29_000003_add_deleted_at_to_company_supervisors_table', 10);
+(35, '2026_12_29_000003_add_deleted_at_to_company_supervisors_table', 10),
+(36, '2026_12_31_000001_add_google_id_to_users_table', 11);
 
 -- --------------------------------------------------------
 
@@ -1017,19 +1021,13 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('A4N0uJQHWLMcDL5taDJguJdeYBpE839RgTOJLHkj', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJuVmtqTzBRdDZ6M0I3SGl5NGdxaGdTSmxYSjRIR0NKR2dSdUlyeGFFIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NvbXBhbmllc1wvNSIsInJvdXRlIjoiY29tcGFuaWVzLnNob3cifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjExLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzciLCJzdl9hY2Nlc3MiOlsxLDFdfQ==', 1798483364),
-('Fl2fmy340p5K4ByVPcg28qOWvkCYK6IvJJLeFZHO', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJzWm0wdmpjeGF5NExpS3VEbmJ0U2hTeVV1TkJEd1laT2FUNkltdlhxIiwic3ZfYWNjZXNzIjpbMSwxXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9zdiIsInJvdXRlIjoic3YuaW5kZXgifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119fQ==', 1798478967),
-('GOnIlHxSaSmTZTlkV9a5UY5zvz0eflALxtOZyT9L', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI0dWxEUTBHNTVvQ2lLNW5iWDhzdGR4SURUVkxGbHpsZjhPVTB5WlR0IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3N1cGVydmlzb3ItYWNjZXNzIiwicm91dGUiOiJzdXBlcnZpc29yLWFjY2Vzcy5pbmRleCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZjQ3ZjMyYmE4N2FjOWNmOWYwMTUxZDE5MDY1NmVkMTQ2OTkzMmZhZTNmMzQ2YWUzODkyNTIzZjgwYmZkM2VjNyIsInN2X2FjY2VzcyI6WzEsMV19', 1798483323),
-('HuhJ7Nf6u8c2cA5gMVnKqp6cOxvOVRzvtsgLuPsk', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJaeUZmdEpmMU5nYzJFTE5Lb1lReWtoVUxsc1NhMDVwcTVkY3NCaHhPIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2ludGVydmlld3NcLzEiLCJyb3V0ZSI6ImludGVydmlld3Muc2hvdyJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZjQ3ZjMyYmE4N2FjOWNmOWYwMTUxZDE5MDY1NmVkMTQ2OTkzMmZhZTNmMzQ2YWUzODkyNTIzZjgwYmZkM2VjNyIsInN2X2FjY2VzcyI6WzMsMV19', 1798482705),
-('JraD4iasPRoLNrICEqp76NOAcN9drYKNtUwdlgLP', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJMa3Z5TFlFQWlGcHVUT1RZRURrTDBNQ25yZ1Q3RjZxY1NybDZGUG04IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2ludGVydmlld3NcLzEiLCJyb3V0ZSI6ImludGVydmlld3Muc2hvdyJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZjQ3ZjMyYmE4N2FjOWNmOWYwMTUxZDE5MDY1NmVkMTQ2OTkzMmZhZTNmMzQ2YWUzODkyNTIzZjgwYmZkM2VjNyIsInN2X2FjY2VzcyI6WzEsMV19', 1798479769),
-('kCvHNt3Dbmqnprd7FkyPcQBWBLvnvnlBKSYVO4dc', 10, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJKTWNrNUNtRmFoV0ozVVFPdU1xdHZmbWZITFFFWDVPWElXYzFpNGxzIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2ludGVydmlld3NcL2NyZWF0ZT9wbGFjZW1lbnQ9NSIsInJvdXRlIjoiaW50ZXJ2aWV3cy5jcmVhdGUifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEwLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzcifQ==', 1798482266),
-('mstI2QcQm7t7Vq1OOQ7zmdmpnQzdb6tpNXk1q05v', 12, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJQcVJrSEFUQ1BUekw5UFZmTUxzQUpqMHhaSG9CWHl2WU9NblZnaUdKIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NvbXBhbmllc1wvNyIsInJvdXRlIjoiY29tcGFuaWVzLnNob3cifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEyLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzcifQ==', 1798480932),
-('RSgX6npE3byCNT9LM7x7dbHlbwqRBKVKeJ4MW2Yk', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJHTkZLSFluQU5UMnM5UXQ5cXcxdkkxSlhOdWcxdnN2U2dOckFwZjlTIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NvbXBhbmllc1wvNSIsInJvdXRlIjoiY29tcGFuaWVzLnNob3cifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjExLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzciLCJzdl9hY2Nlc3MiOlsxLDFdfQ==', 1798479626),
-('RYqJUOLrIKb6aR3Jz0lFyUPzUAFgrXzn0uMpToJa', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJDTjg3aWR6S0ZOV3lDRjRpV2FXdkMzM0hrQkFGTk91RElMVTBUMXJRIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NvbXBhbmllc1wvNSIsInJvdXRlIjoiY29tcGFuaWVzLnNob3cifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjExLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzcifQ==', 1798478585),
-('TbK9BdOFSMtWiusNqYGvaTgtlIekd39ieGfbuToL', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJWVUhzNUFkRDlZTHlnaml4ajUxTXc3NHNGemFBeXR4d21aamNIMGk5IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3N2XC9wZWxhamFyXC80Iiwicm91dGUiOiJzdi5zaG93In0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxMSwicGFzc3dvcmRfaGFzaF93ZWIiOiJmNDdmMzJiYTg3YWM5Y2Y5ZjAxNTFkMTkwNjU2ZWQxNDY5OTMyZmFlM2YzNDZhZTM4OTI1MjNmODBiZmQzZWM3Iiwic3ZfYWNjZXNzIjpbMSwxXX0=', 1798483431),
-('tJZM1rE7sdHe40fboL9mPuU1JRKV8MkcCyMdlHWj', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJqcEI2OHZrSVU0MkcyVTJ2amhtOVo2c05wV09PcTc5TENTS0hBVEVtIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NvbXBhbmllc1wvNSIsInJvdXRlIjoiY29tcGFuaWVzLnNob3cifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjExLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzcifQ==', 1798482566),
-('uchrfzVFkoMHdYIeTfAxeVw0VgnMCrO2NuPD3l22', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJVazgwQmZ6T0ZrSmViR1pxeU5qd0FoaU9GWUg0UE1ZTm9MdFJXY0d0IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3N2Iiwicm91dGUiOiJzdi5pbmRleCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZjQ3ZjMyYmE4N2FjOWNmOWYwMTUxZDE5MDY1NmVkMTQ2OTkzMmZhZTNmMzQ2YWUzODkyNTIzZjgwYmZkM2VjNyIsInN2X2FjY2VzcyI6WzEsMV19', 1798479948),
-('YZrH2j5Lkjdv1B14Xb4vULaZNWpsEV2brE0cjIC3', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJEbDY3QU5jQ05wenJ0blhJaVUzcU1zN3QweTJRVzFmVVdNWks4QjVRIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3N2Iiwicm91dGUiOiJzdi5pbmRleCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInBhc3N3b3JkX2hhc2hfd2ViIjoiZjQ3ZjMyYmE4N2FjOWNmOWYwMTUxZDE5MDY1NmVkMTQ2OTkzMmZhZTNmMzQ2YWUzODkyNTIzZjgwYmZkM2VjNyIsInN2X2FjY2VzcyI6WzEsMV19', 1798479787);
+('98Nz38gm6lElCSlJJx1RbT97sEsc1Q1Yho2uRfwD', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ2bGMwMzJXcElweTEyeXZqM2duRXJGczB6cFg3Yks5a3QzUXNxT3FVIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2F1dGhcL2dvb2dsZSIsInJvdXRlIjoiZ29vZ2xlLnJlZGlyZWN0In0sImdvb2dsZV9vYXV0aF9zdGF0ZSI6Im5FbzA0OVZCZ2JXelhRNW5LMHdMR1hCWHhVSmlucjlDZjFqQzFhR2ciLCJnb29nbGVfb2F1dGhfcmVtZW1iZXIiOmZhbHNlfQ==', 1798731495),
+('k0vdB4tNZ5jCK1IqZZmEuXyCSXlNvh19rgoYpKbM', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJDS1RYSzhNVkNTalpMbmoyQm12Q0JiUjFnUXRoMm9ORllDc2JscVdzIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9fQ==', 1798731541),
+('KUpRBbesXcxCuK92nUx7VvuBoAtIp1mWCKKtn43H', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJWc1g1MmRwZU5FakdJTks0cENYTHR3NTZNRXRibzlwT3Nmc0Q1V2NFIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hdXRoXC9nb29nbGUiLCJyb3V0ZSI6Imdvb2dsZS5yZWRpcmVjdCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sInVybCI6eyJpbnRlbmRlZCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9kYXNoYm9hcmQifSwiZ29vZ2xlX29hdXRoX3N0YXRlIjoidVFxcWo5ZjBsa2FzUm5EeGRGSTl3MXVRZFNBWmhHNjVHYWlJV3dVcCIsImdvb2dsZV9vYXV0aF9yZW1lbWJlciI6ZmFsc2V9', 1798731643),
+('Mk9w8vLdqq8yAVu8NsDmQw55HBicuigq6vmMCH18', 10, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJsU21UT2RlZkE5aEJoRzR6dlBGMk4wUWhJaWp0RFVjbEg2dzFXUEdOIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9zdXBlcnZpc29yLWFjY2VzcyIsInJvdXRlIjoic3VwZXJ2aXNvci1hY2Nlc3MuaW5kZXgifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJnb29nbGVfb2F1dGhfc3RhdGUiOiJFbW5nMlpKRkUyTDlIVTdmdFZxYTlvQkNkbHpKWVNDN25FaVRwNnJ6IiwiZ29vZ2xlX29hdXRoX3JlbWVtYmVyIjpmYWxzZSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEwLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzcifQ==', 1798732287),
+('MqYrPyyWAvJtzL07w8JuGwm1l7XG8TYDhRMT7tRS', 5, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJGOXk5NUIzNnFYTnJTOWt5WllIMklwMWZNcGRPb2hadjc4ZEdzRHh6IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3Byb2ZpbGUiLCJyb3V0ZSI6InByb2ZpbGUuZWRpdCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NSwicGFzc3dvcmRfaGFzaF93ZWIiOiIzNjJhNmFlY2U3YjllN2I4ZjRiMzMyNGU2Yjc1ZTU0M2Q1NjM3ZDk1MDc0ZjE3NWIzZDNjODYwZTE4MTNmNWRjIn0=', 1798732500),
+('udowhg7W6MnXLXYefHNlDOLrKTKRLvDHgVhNXj4c', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI2bEtjVTlIRUg3dVBxb2tFa2RSeTkwUFM4WWd1SEpTVVdKRzlVdGIyIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hdXRoXC9nb29nbGUiLCJyb3V0ZSI6Imdvb2dsZS5yZWRpcmVjdCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sInVybCI6eyJpbnRlbmRlZCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9kYXNoYm9hcmQifSwiZ29vZ2xlX29hdXRoX3N0YXRlIjoicUl2ODZXZUFTVlh1TEhua1RwaE9WS3laT1hpN2dCVjJjV3JCODk3aSIsImdvb2dsZV9vYXV0aF9yZW1lbWJlciI6ZmFsc2V9', 1798731834),
+('zcZIgwwEAhYDGdXWysnKxwiUgl0bTFnvXpa7GwD7', 10, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJXeXlUanpaMEF1cVN4eW91aGRJcWxBdjhnWVdlbjVPMzlDamFMS2RKIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9zdXBlcnZpc29yLWFjY2VzcyIsInJvdXRlIjoic3VwZXJ2aXNvci1hY2Nlc3MuaW5kZXgifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJnb29nbGVfb2F1dGhfc3RhdGUiOiJFbW5nMlpKRkUyTDlIVTdmdFZxYTlvQkNkbHpKWVNDN25FaVRwNnJ6IiwiZ29vZ2xlX29hdXRoX3JlbWVtYmVyIjpmYWxzZSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEwLCJwYXNzd29yZF9oYXNoX3dlYiI6ImY0N2YzMmJhODdhYzljZjlmMDE1MWQxOTA2NTZlZDE0Njk5MzJmYWUzZjM0NmFlMzg5MjUyM2Y4MGJmZDNlYzciLCJzdl9hY2Nlc3MiOlsyLDFdfQ==', 1798732322);
 
 -- --------------------------------------------------------
 
@@ -1083,6 +1081,7 @@ CREATE TABLE `users` (
   `id` bigint UNSIGNED NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `google_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `phone` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `bio` text COLLATE utf8mb4_unicode_ci,
   `avatar_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -1099,26 +1098,26 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `phone`, `bio`, `avatar_path`, `role`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `announcements_seen_at`) VALUES
-(1, 'LI Coordinator', 'admin@li.test', NULL, NULL, NULL, 'admin', NULL, '$2y$12$FJJPUQj/qlQjPp5FbvA/mOXLotzcOUu.ifsxcGPlBfxRn7eYcN56y', 'bZe5cphWQg9c02GBlLQFrjkbahVitETUIgjfUdcbSOKGnTYStQtGTGrSKFch', '2026-12-10 03:01:27', '2026-12-10 03:41:26', NULL),
-(2, 'Koordinator Program', 'coordinator@li.test', NULL, NULL, NULL, 'coordinator', NULL, '$2y$12$a17/8zYWzc860dfoQZWfWeCOTDhTHcFXBiLE5Z0pwZnTOlOLtakeW', NULL, '2026-12-10 03:01:27', '2026-12-10 03:01:27', NULL),
-(3, 'Ahmad Faiz bin Ali', 'student@li.test', NULL, NULL, NULL, 'student', NULL, '$2y$12$6PeE2it2P2CfjNE.Kd1sZuhNOhSnX0evuODb.ELMwZiRqrZpFFrJK', NULL, '2026-12-10 03:01:28', '2026-12-10 03:14:26', NULL),
-(5, 'pijipolki', '2026132231@student.uitm.edu.my', NULL, NULL, NULL, 'student', NULL, '$2y$12$hnmKT1BzLF6qP/bvaRyf9.T/GgCgvx.h3A2sWAL7IKZtxcM/sEFiO', NULL, '2026-12-10 03:17:10', '2026-12-10 03:17:10', NULL),
-(6, 'Muhammad Hafizi', 'hhafizimalek@gmail.com', NULL, NULL, NULL, 'student', NULL, '$2y$12$5ODgU9y7SZvgp27uI.SaY.HUf16toYI2R2KOHbed9WeMhHcBAvekS', NULL, '2026-12-10 03:45:50', '2026-12-10 03:45:50', NULL),
-(7, 'hafizi muhammad', 'pijipolki2@gmail.com', '01115460813', NULL, 'avatars/7-5d401e6641e0.jpg', 'student', NULL, '$2y$12$67vY8LJ13ebQM.PZz5h0Vu3Y0RKG7zE29Na8bWerka7lEXdG2hDE2', NULL, '2026-12-15 06:05:57', '2026-12-28 09:16:19', '2026-12-28 09:16:19'),
-(8, 'Muhammad Rais', 'pijipolki3@gmail.com', NULL, NULL, NULL, 'student', NULL, '$2y$12$py/R67UB4CRt6c5yEzUL3OatR0v.4ikgfTrO7pROFBbv.IxUWQ5/O', NULL, '2026-12-15 06:15:32', '2026-12-15 06:15:32', NULL),
-(10, 'Zulkarnain bin Mahmud', 'admin@demo.test', '03-5500 0001', 'Pentadbir Sistem Latihan Industri.', NULL, 'admin', '2026-01-05 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-05 01:00:00', '2026-01-05 01:00:00', NULL),
-(11, 'Rosnah binti Yusof', 'rosnah@demo.test', '03-5500 0011', 'Koordinator latihan industri program IM110.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
-(12, 'Faizal bin Hashim', 'faizal@demo.test', '03-5500 0012', 'Koordinator latihan industri program IM245.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
-(13, 'Priya a/p Nair', 'priya@demo.test', '03-5500 0013', 'Koordinator latihan industri program CS240.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
-(14, 'Nur Aina Sofea binti Rahman', 'aina@demo.test', '012-000 0101', 'Pelajar Diploma Pengurusan Maklumat yang berminat dalam pembangunan web menggunakan Laravel dan MySQL.', NULL, 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-12-24 18:39:36', '2026-12-24 18:39:36'),
-(15, 'Muhammad Haziq bin Azman', 'haziq@demo.test', '012-000 0102', 'Berminat dalam pengurusan rekod, arkib dan pendigitalan dokumen.', 'avatars/15-d918b173b433.jpg', 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-12-25 06:27:15', '2026-12-25 06:27:15'),
-(16, 'Siti Khadijah binti Omar', 'khadijah@demo.test', '012-000 0103', 'Pelajar ijazah pengurusan sistem maklumat yang gemar mengubah data mentah kepada laporan yang mudah difahami.', NULL, 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-08-24 02:15:00', NULL),
-(17, 'Tan Wei Ling', 'weiling@demo.test', '012-000 0104', 'Menggabungkan reka bentuk antara muka dengan kemahiran front-end untuk menghasilkan aplikasi yang mudah digunakan.', NULL, 'student', '2026-11-18 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-18 06:20:00', '2026-11-18 06:20:00', NULL),
-(18, 'Arvind a/l Kumar', 'arvind@demo.test', '012-000 0105', 'Berminat dalam rangkaian komputer dan sokongan teknikal.', NULL, 'student', '2026-11-20 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-20 06:20:00', '2026-11-20 06:20:00', NULL),
-(19, 'Nurul Huda binti Ismail', 'huda@demo.test', '012-000 0106', 'Telah menamatkan latihan industri dalam bidang sistem maklumat kesihatan.', NULL, 'student', '2026-01-20 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-20 02:15:00', '2026-01-20 02:15:00', NULL),
-(20, 'Amirul Hakim bin Zulkifli', 'amirul@demo.test', '012-000 0107', 'Berminat dalam perkhidmatan perpustakaan dan literasi maklumat.', NULL, 'student', '2026-11-07 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-07 06:20:00', '2026-11-07 06:20:00', NULL),
-(21, 'Chong Jia Hui', 'jiahui@demo.test', '012-000 0108', 'Pelajar pengurusan sistem maklumat yang berminat dengan proses perniagaan dan automasi.', NULL, 'student', '2026-11-16 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-16 06:20:00', '2026-11-16 06:20:00', NULL);
+INSERT INTO `users` (`id`, `name`, `email`, `google_id`, `phone`, `bio`, `avatar_path`, `role`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `announcements_seen_at`) VALUES
+(1, 'LI Coordinator', 'admin@li.test', NULL, NULL, NULL, NULL, 'admin', NULL, '$2y$12$FJJPUQj/qlQjPp5FbvA/mOXLotzcOUu.ifsxcGPlBfxRn7eYcN56y', 'bZe5cphWQg9c02GBlLQFrjkbahVitETUIgjfUdcbSOKGnTYStQtGTGrSKFch', '2026-12-10 03:01:27', '2026-12-10 03:41:26', NULL),
+(2, 'Koordinator Program', 'coordinator@li.test', NULL, NULL, NULL, NULL, 'coordinator', NULL, '$2y$12$a17/8zYWzc860dfoQZWfWeCOTDhTHcFXBiLE5Z0pwZnTOlOLtakeW', NULL, '2026-12-10 03:01:27', '2026-12-10 03:01:27', NULL),
+(3, 'Ahmad Faiz bin Ali', 'student@li.test', NULL, NULL, NULL, NULL, 'student', NULL, '$2y$12$6PeE2it2P2CfjNE.Kd1sZuhNOhSnX0evuODb.ELMwZiRqrZpFFrJK', NULL, '2026-12-10 03:01:28', '2026-12-10 03:14:26', NULL),
+(5, 'pijipolki', '2026132231@student.uitm.edu.my', '103302414114001409493', NULL, NULL, NULL, 'student', '2026-12-31 07:31:24', '$2y$12$hnmKT1BzLF6qP/bvaRyf9.T/GgCgvx.h3A2sWAL7IKZtxcM/sEFiO', NULL, '2026-12-10 03:17:10', '2026-12-31 07:31:24', NULL),
+(6, 'Muhammad Hafizi', 'hhafizimalek@gmail.com', '101609197687300922116', NULL, NULL, NULL, 'student', '2026-12-31 07:36:37', '$2y$12$5ODgU9y7SZvgp27uI.SaY.HUf16toYI2R2KOHbed9WeMhHcBAvekS', NULL, '2026-12-10 03:45:50', '2026-12-31 07:36:37', NULL),
+(7, 'hafizi muhammad', 'pijipolki2@gmail.com', NULL, '01115460813', NULL, 'avatars/7-5d401e6641e0.jpg', 'student', NULL, '$2y$12$67vY8LJ13ebQM.PZz5h0Vu3Y0RKG7zE29Na8bWerka7lEXdG2hDE2', NULL, '2026-12-15 06:05:57', '2026-12-28 09:16:19', '2026-12-28 09:16:19'),
+(8, 'Muhammad Rais', 'pijipolki3@gmail.com', NULL, NULL, NULL, NULL, 'student', NULL, '$2y$12$py/R67UB4CRt6c5yEzUL3OatR0v.4ikgfTrO7pROFBbv.IxUWQ5/O', NULL, '2026-12-15 06:15:32', '2026-12-15 06:15:32', NULL),
+(10, 'Zulkarnain bin Mahmud', 'admin@demo.test', NULL, '03-5500 0001', 'Pentadbir Sistem Latihan Industri.', NULL, 'admin', '2026-01-05 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-05 01:00:00', '2026-01-05 01:00:00', NULL),
+(11, 'Rosnah binti Yusof', 'rosnah@demo.test', NULL, '03-5500 0011', 'Koordinator latihan industri program IM110.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
+(12, 'Faizal bin Hashim', 'faizal@demo.test', NULL, '03-5500 0012', 'Koordinator latihan industri program IM245.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
+(13, 'Priya a/p Nair', 'priya@demo.test', NULL, '03-5500 0013', 'Koordinator latihan industri program CS240.', NULL, 'coordinator', '2026-01-06 01:00:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-06 01:00:00', '2026-01-06 01:00:00', NULL),
+(14, 'Nur Aina Sofea binti Rahman', 'aina@demo.test', NULL, '012-000 0101', 'Pelajar Diploma Pengurusan Maklumat yang berminat dalam pembangunan web menggunakan Laravel dan MySQL.', NULL, 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-12-24 18:39:36', '2026-12-24 18:39:36'),
+(15, 'Muhammad Haziq bin Azman', 'haziq@demo.test', NULL, '012-000 0102', 'Berminat dalam pengurusan rekod, arkib dan pendigitalan dokumen.', 'avatars/15-d918b173b433.jpg', 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-12-25 06:27:15', '2026-12-25 06:27:15'),
+(16, 'Siti Khadijah binti Omar', 'khadijah@demo.test', NULL, '012-000 0103', 'Pelajar ijazah pengurusan sistem maklumat yang gemar mengubah data mentah kepada laporan yang mudah difahami.', NULL, 'student', '2026-08-24 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-08-24 02:15:00', '2026-08-24 02:15:00', NULL),
+(17, 'Tan Wei Ling', 'weiling@demo.test', NULL, '012-000 0104', 'Menggabungkan reka bentuk antara muka dengan kemahiran front-end untuk menghasilkan aplikasi yang mudah digunakan.', NULL, 'student', '2026-11-18 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-18 06:20:00', '2026-11-18 06:20:00', NULL),
+(18, 'Arvind a/l Kumar', 'arvind@demo.test', NULL, '012-000 0105', 'Berminat dalam rangkaian komputer dan sokongan teknikal.', NULL, 'student', '2026-11-20 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-20 06:20:00', '2026-11-20 06:20:00', NULL),
+(19, 'Nurul Huda binti Ismail', 'huda@demo.test', NULL, '012-000 0106', 'Telah menamatkan latihan industri dalam bidang sistem maklumat kesihatan.', NULL, 'student', '2026-01-20 02:15:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-01-20 02:15:00', '2026-01-20 02:15:00', NULL),
+(20, 'Amirul Hakim bin Zulkifli', 'amirul@demo.test', NULL, '012-000 0107', 'Berminat dalam perkhidmatan perpustakaan dan literasi maklumat.', NULL, 'student', '2026-11-07 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-07 06:20:00', '2026-11-07 06:20:00', NULL),
+(21, 'Chong Jia Hui', 'jiahui@demo.test', NULL, '012-000 0108', 'Pelajar pengurusan sistem maklumat yang berminat dengan proses perniagaan dan automasi.', NULL, 'student', '2026-11-16 06:20:00', '$2y$12$68K0vC3mL6fiQ5lf.1AMBelU7ofeNdMQ80/oqL49NdDmVUVVrw3Ey', NULL, '2026-11-16 06:20:00', '2026-11-16 06:20:00', NULL);
 
 --
 -- Indexes for dumped tables
@@ -1354,7 +1353,8 @@ ALTER TABLE `students`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `users_email_unique` (`email`);
+  ADD UNIQUE KEY `users_email_unique` (`email`),
+  ADD UNIQUE KEY `users_google_id_unique` (`google_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -1382,7 +1382,7 @@ ALTER TABLE `company_messages`
 -- AUTO_INCREMENT for table `company_supervisors`
 --
 ALTER TABLE `company_supervisors`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1424,7 +1424,7 @@ ALTER TABLE `logbook_images`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `placements`
